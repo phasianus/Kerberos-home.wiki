@@ -2,7 +2,8 @@ Kerberize home network
 
 ## Server
 Install software
-> `yum install krb5-server krb5-libs krb5-auth-dialog`
+> 
+    yum install krb5-server krb5-libs krb5-auth-dialog
 
 ### Configure
 
@@ -34,11 +35,13 @@ Install software
 
 * enable services kadmin, kdc
 * create host principal in kadmin
->     kadmin.local: addprinc -randkey host/store.local.tld@HOME
+>     
+    kadmin.local: addprinc -randkey host/store.local.tld@HOME
 
 
 
 * export key tab in `kadmin`
->     kadmin.local:  `ktadd host/store.local.tld@HOME`
+>     
+    kadmin.local:  `ktadd host/store.local.tld@HOME`
 
 ## Client
