@@ -32,10 +32,13 @@ Install software
      .local.tld = HOME
      .local = HOME
 
+* enable services kadmin, kdc
+* create host principal in kadmin
+>     kadmin.local: addprinc -randkey host/store.local.tld@HOME
 
 
 
-* export key tab in `kadmin.local`
-> kadmin.local:  `ktadd host/store.local.tld@HOME`
+* export key tab in `kadmin`
+>     kadmin.local:  `ktadd host/store.local.tld@HOME`
 
 ## Client
