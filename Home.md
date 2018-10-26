@@ -90,6 +90,6 @@ I have to move `pam_krb5.so` before `pam_unix.so` in section `auth`.
 >     
     kadmin.local: addprinc -randkey host/tntb.local.tld@HOME
 
-* on `tntb.local.tld` instal keytab: 
+* on _tntb.local.tld_ instal keytab: 
 >
     kadmin -k /etc/krb5.keytab host/ntb.local.tld
