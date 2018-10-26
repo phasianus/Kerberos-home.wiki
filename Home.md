@@ -82,6 +82,14 @@ I have to move `pam_krb5.so` before `pam_unix.so` in section `auth`.
 
 * export key tab in `kadmin`
 >     
-    kadmin.local:  `ktadd host/store.local.tld@HOME`
+    kadmin.local:  ktadd host/store.local.tld@HOME
 
 ## Client
+
+* on server create host principal for client: 
+>     
+    kadmin.local: addprinc -randkey host/tntb.local.tld@HOME
+
+* on `tntb.local.tld` instal keytab: 
+>
+    kadmin -k /etc/krb5.keytab host/ntb.local.tld
