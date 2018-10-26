@@ -39,6 +39,8 @@ Install software
       ccname_template = FILE:/tmp/krb5cc_%U
      }
 
+I spend hours to discover that `ccname_template` and `efault_ccache_name` use different sytanx.
+
 * `/etc/pam.d/system-auth`
 >
     auth        required      pam_env.so
@@ -68,6 +70,7 @@ Install software
     session     required      pam_unix.so
     session     optional      pam_krb5.so
 
+I have to move `pam_krb5.so` before `pam_unix.so`
 
 
 * enable services kadmin, kdc
