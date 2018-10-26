@@ -70,7 +70,7 @@ I spend hours to discover that `ccname_template` and `efault_ccache_name` use di
     session     required      pam_unix.so
     session     optional      pam_krb5.so
 
-I have to move `pam_krb5.so` before `pam_unix.so`
+I have to move `pam_krb5.so` before `pam_unix.so` in section `auth`.
 
 
 * enable services kadmin, kdc
