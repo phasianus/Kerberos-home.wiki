@@ -39,6 +39,36 @@ Install software
       ccname_template = FILE:/tmp/krb5cc_%U
      }
 
+* `/etc/pam.d/system-auth`
+>
+    auth        required      pam_env.so
+    auth        required      pam_faildelay.so delay=2000000
+    #auth       sufficient    pam_fprintd.so
+    auth        sufficient    pam_krb5.so
+    auth        sufficient    pam_unix.so  try_first_passauth
+    auth        requisite     pam_succeed_if.so uid >= 1000 qxuiet_success
+    auth        required      pam_deny.so
+
+    account     required      pam_unix.so broken_shadow
+    account     sufficient    pam_localuser.so
+    account     sufficient    pam_succeed_if.so uid < 1000 quiet
+    account     [default=bad success=ok user_unknown=ignore] pam_krb5.so
+    account     required      pam_permit.so
+
+    password    requisite     pam_pwquality.so try_first_pass local_users_only retry=3 authtok_type=
+    password    sufficient    pam_unix.so sha512 shadow nullok try_first_pass use_authtok
+    password    sufficient    pam_krb5.so use_authtok
+    password    required      pam_deny.so
+
+    session     optional      pam_keyinit.so revoke
+    session     required      pam_limits.so
+    -session     optional      pam_systemd.so
+    session     optional      pam_mkhomedir.so umask=0077
+    session     [success=1 default=ignore] pam_succeed_if.so service in crond quietuse_uid
+    session     required      pam_unix.so
+    session     optional      pam_krb5.so
+
+
 
 * enable services kadmin, kdc
 * create host principal in kadmin
