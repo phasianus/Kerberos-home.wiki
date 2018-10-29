@@ -37,8 +37,9 @@ Install software
      dns_canonicalize_hostname = true
      pam = {
       ccname_template = FILE:/tmp/krb5cc_%U
+      minimum_uid=1000
      }
-
+  
 I spend hours to discover that `ccname_template` and `efault_ccache_name` use different sytanx.
 
 * `/etc/pam.d/system-auth`
