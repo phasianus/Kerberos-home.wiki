@@ -47,7 +47,7 @@ I spend hours to discover that `ccname_template` and `efault_ccache_name` use di
     auth        required      pam_faildelay.so delay=2000000
     #auth       sufficient    pam_fprintd.so
     auth        sufficient    pam_krb5.so
-    auth        sufficient    pam_unix.so  try_first_passauth
+    auth        sufficient    pam_unix.so  try_first_pass
     auth        requisite     pam_succeed_if.so uid >= 1000 qxuiet_success
     auth        required      pam_deny.so
 
@@ -57,10 +57,11 @@ I spend hours to discover that `ccname_template` and `efault_ccache_name` use di
     account     [default=bad success=ok user_unknown=ignore] pam_krb5.so
     account     required      pam_permit.so
 
-    password    requisite     pam_pwquality.so try_first_pass local_users_only retry=3 authtok_type=
-    password    sufficient    pam_unix.so sha512 shadow nullok try_first_pass use_authtok
-    password    sufficient    pam_krb5.so use_authtok
-    password    required      pam_deny.so
+    password [success=2 user_unknown=ignore default=ignore] pam_krb5.so.
+    password [success=2 default=ignore] pam_unix.so obscure use_authtok try_first_pass sha512
+    password requisite           pam_deny.so
+    password [success=ok default=ignore] pam_unix.so obscure use_authtok use_first_pass sha512
+    password required            pam_permit.so
 
     session     optional      pam_keyinit.so revoke
     session     required      pam_limits.so
