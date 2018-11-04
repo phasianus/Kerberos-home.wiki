@@ -42,3 +42,8 @@ I have to move `pam_krb5.so` before `pam_unix.so` in section `auth` and complete
     ktadd -k /etc/krb5.keytab host/ntb.local.tld
 
  * Pam configuration and `/etc/krb5.conf` is the same as server.
+I have found gdm manager is not creating tickets, I have no idea why. So I use lightgdm.
+>
+   dnf install lightdm lightdm-gtk
+   systemctl disable gdm.service
+   systemctl enable lightdm.service
