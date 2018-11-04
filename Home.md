@@ -11,35 +11,7 @@ Install software
   
 I spend hours to discover that `ccname_template` and `efault_ccache_name` use different sytanx.
 
-* `/etc/pam.d/system-auth`
->
-    auth        required      pam_env.so
-    auth        required      pam_faildelay.so delay=2000000
-    #auth       sufficient    pam_fprintd.so
-    auth        sufficient    pam_krb5.so
-    auth        sufficient    pam_unix.so  try_first_pass
-    auth        requisite     pam_succeed_if.so uid >= 1000 qxuiet_success
-    auth        required      pam_deny.so
-
-    account     required      pam_unix.so broken_shadow
-    account     sufficient    pam_localuser.so
-    account     sufficient    pam_succeed_if.so uid < 1000 quiet
-    account     [default=bad success=ok user_unknown=ignore] pam_krb5.so
-    account     required      pam_permit.so
-
-    password [success=2 user_unknown=ignore default=ignore] pam_krb5.so.
-    password [success=2 default=ignore] pam_unix.so obscure use_authtok try_first_pass sha512
-    password requisite           pam_deny.so
-    password [success=ok default=ignore] pam_unix.so obscure use_authtok use_first_pass sha512
-    password required            pam_permit.so
-
-    session     optional      pam_keyinit.so revoke
-    session     required      pam_limits.so
-    -session     optional      pam_systemd.so
-    session     optional      pam_mkhomedir.so umask=0077
-    session     [success=1 default=ignore] pam_succeed_if.so service in crond quietuse_uid
-    session     required      pam_unix.so
-    session     optional      pam_krb5.so
+*  create new file [`/etc/pam.d/kerberized`](https://github.com/phasianus/Kerberos-home/blob/master/etc/pam.d/kerberized)
 
 I have to move `pam_krb5.so` before `pam_unix.so` in section `auth` and completely rewrite section `password`.
 
