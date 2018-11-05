@@ -9,7 +9,7 @@ Install software
 
 * [`/etc/krb5.conf`](https://github.com/phasianus/Kerberos-home/blob/master/etc/krb5.conf)
   
-I spend hours to discover that `ccname_template` and `efault_ccache_name` use different sytanx.
+I spend hours to discover that `ccname_template` and `efault_ccache_name` use different syntax.
 
 *  create new file [`/etc/pam.d/kerberized`](https://github.com/phasianus/Kerberos-home/blob/master/etc/pam.d/kerberized)
 
